@@ -1,6 +1,6 @@
-# Inventory System - Phase 4
+# Inventory System - Phase 5
 
-Console-based Python application that manages inventory and processes sales transactions. Builds on Phase 3 by adding binary file storage (via pickle) so inventory and sales data persist between application runs. Built as part of the Application Programming course (CCGC 5003) at Humber College.
+Console-based Python application that manages inventory and processes sales transactions. Builds on Phase 4 by encrypting the binary storage files using symmetric (Fernet) encryption, so inventory and sales data are protected as well as persisted between application runs. Built as part of the Application Programming course (CCGC 5003) at Humber College.
 
 ## Features
 
@@ -12,30 +12,29 @@ Console-based Python application that manages inventory and processes sales tran
 - Process sales transactions: validates stock availability, reduces quantity, removes item when fully sold
 - Records each transaction with a timestamp using datetime
 - Displays full sales transaction history in a formatted table
-- **New in Phase 4:** Persistent binary storage using pickle
-  - `inventory.dat` stores the stock list
-  - `sales.dat` stores the sales transaction dictionary
-  - On startup, existing data is loaded from these files if present
-  - Both files are re-written automatically whenever an item is added or a sale is processed
-  - Final save of both files occurs when the application ends
+- Encrypted binary storage using Fernet symmetric encryption:
+  - key_file.dat stores the encryption key, generated once and reused on every run
+  - encrypted_stock_file.dat stores the encrypted, pickled stock list
+  - encrypted_sales_file.dat stores the encrypted, pickled sales transaction dictionary
+  - Data is decrypted and loaded on startup, then re-encrypted and saved after every add or sale
 
 ## How to run
 
-Install the dependency first:
+Install the dependencies first:
 
 pip install -r requirements.txt
 
 Then run:
 
-python inventory_phase4.py
+python inventory_phase5.py
 
-Follow the on-screen menu to add, display, search, sell, or view sales history. Type end to exit. Inventory and sales data will automatically persist to `inventory.dat` and `sales.dat` between runs.
+Follow the on-screen menu to add, display, search, sell, or view sales history. Type end to exit. Inventory and sales data will automatically persist, encrypted, to encrypted_stock_file.dat and encrypted_sales_file.dat between runs.
 
 ## Project structure
 
-phase-4/
-- inventory_phase4.py (Main application)
-- requirements.txt (Dependencies - PrettyTable)
+phase-5/
+- inventory_phase5.py (Main application)
+- requirements.txt (Dependencies - PrettyTable, cryptography)
 - .gitignore
 - README.md
 

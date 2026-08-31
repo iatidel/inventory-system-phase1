@@ -2,5 +2,6 @@
 __pycache__/
 *.pyc
 .env
-inventory.dat
-sales.dat
+key_file.dat
+encrypted_stock_file.dat
+encrypted_sales_file.dat
