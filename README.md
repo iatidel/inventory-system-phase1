@@ -1,40 +1,40 @@
-# Inventory System — Phase 1
+# Inventory System - Phase 2
 
-Console-based Python application that captures a single inventory item's details and displays them in a formatted table. Built as part of the Application Programming course (CCGC 5003) at Humber College.
+Console-based Python application that manages an inventory through a menu-driven interface. Builds on Phase 1 by adding persistent in-memory storage, a search feature, input validation, and formatted table output using PrettyTable. Built as part of the Application Programming course (CCGC 5003) at Humber College.
 
 ## Features
 
-- Prompts the user for item name, serial code, price, and quantity
-- Validates and stores each value in its correct data type (`str`, `float`, `int`)
-- Displays the item in a clean, right-aligned tabular format under a business header ("Quality Items & Services")
-- Modular design — separate functions for input, display, and developer info
+- Menu-driven interface: add, display, search, end
+- Add items with name, 5-character unique serial code, price, and quantity
+- Validates serial code length and uniqueness before accepting an item
+- Displays all inventory items in a formatted table (PrettyTable)
+- Search for an item by serial code
+- Dynamic terminal-width formatting for headers and separators
 
 ## How to run
 
-```bash
-python inventory_phase1.py
-```
+Install the dependency first:
 
-You'll be prompted to enter:
-1. Item name
-2. Item serial code
-3. Price per item
-4. Item quantity
+pip install -r requirements.txt
 
-The program then prints the item back in a formatted table.
+Then run:
+
+python inventory_phase2.py
+
+Follow the on-screen menu to add, display, or search inventory items. Type end to exit.
 
 ## Project structure
-phase-1/
-├── inventory_phase1.py # Main application
-├── .gitignore
-└── README.md
 
+phase-2/
+- inventory_phase2.py (Main application)
+- requirements.txt (Dependencies - PrettyTable)
+- .gitignore
+- README.md
 
 ## Author
 
-**Iatidel Akik**
-[GitHub](https://github.com/iatidel) · [LinkedIn](https://www.linkedin.com/in/iatidelakik-cloud/)
+Iatidel Akik
+GitHub: https://github.com/iatidel
+LinkedIn: https://www.linkedin.com/in/iatidelakik-cloud/
 
----
-*Part of the multi-phase [Inventory System](../../tree/main) project.*
-
+Part of the multi-phase Inventory System project.
