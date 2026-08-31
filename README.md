@@ -11,7 +11,7 @@ Each phase builds on the previous one and lives on its own branch.
 | [phase-1](../../tree/phase-1) | Core inventory operations (add, view, update, delete items) | Complete |
 | [phase-2](../../tree/phase-2) | Menu-driven CRUD with search and PrettyTable display | Complete |
 | [phase-3](../../tree/phase-3) | Sales transactions with stock updates and timestamped history | Complete |
-| phase-4 | Planned | Not started |
+| [phase-4](../../tree/phase-4) | Persistent binary storage for inventory and sales using pickle | Complete |
 | phase-5 | Planned | Not started |
 
 ## How to view a phase
