@@ -1,33 +1,40 @@
 """
 Application programming CCGC 5003   Summer 2026
-Project_Lab03: Inventory System application Phase 03
-Date: June 09th, 2026
+Project_Lab04: Inventory System application Phase 04
+Date: June 16th, 2026
 Developed by  (IATIDEL AKIK, Student ID: N10038365)
 
 Description:
-This program is phase-III of inventory system application. This application stores item
-information and displays item information.The application is divided into number of functions.
+This program is phase-IV of inventory system application. This application stores item
+information and displays item information. The application is divided into number of functions.
 
-The modified version of this application now runs menu options. Users may choose to
-add an item, users may choose to display all items, users may select options to search
-an item in the inventory, based on item serial code. Users may also process sales
-transactions and display all sales transactions. Application ends when user chooses option to
-end the application.
+The modified version of this application now adds binary file storage to keep inventory
+ and sales transaction information available after each application restart.
+At the start of the application, if the file exist and contain data, the data is
+loaded into 'stock' and 'sales_transaction'. Every time an item is added or a sale is
+processed, both files are re-written so the current state is always saved.
+
+
+Binary files:
+    - inventory.dat : stores the 'stock' list using pickle
+    - sales.dat     : stores the 'sales_transaction' dictionary using pickle
 
 Functions:
-    - author_info()                                 : Displays developer name and student ID
-    - display_company()                             : Display company name and separator line
-    - menu()                                        : Displays menu options and reads user choice
-    - read_item()                                   : Reads item information from user
-    - is_unique(item_serial_code, stock)            : Validates and checks uniqueness of serial code and number of characters
-    - display_stock(stock)                          : Displays all items in stock using PrettyTable
-    - search(stock)                                 : Searches for an item by serial code
-    - sales_transactions(stock, sales_transaction)  : Processes sales transactions
-    - display_sales_transactions(sales_transaction) : Displays all sales transactions
-    - main()                                        : Controls the flow of the application
-==================================================================================================
-"""
+    - author_info()                                          : Displays developer name and student ID
+    - display_company()                                      : Display company name and separator line
+    - menu()                                                  : Displays menu options and reads user choice
+    - read_item()                                             : Reads item information from user
+    - is_unique(item_serial_code, stock)                      : Validates and checks uniqueness of serial code and number of characters
+    - display_stock(stock)                                    : Displays all items in stock using PrettyTable
+    - search(stock)                                           : Searches for an item by serial code
+    - sales_transactions(stock, sales_transaction, ...)       : Processes sales transactions
+    - display_sales_transactions(sales_transaction)           : Displays all sales transactions
+    - save_inventory_information(inventory_file, stock)       : Saves stock list to a binary file
+    - save_sales_transaction(sales_transaction_file, ...)     : Saves sales_transaction dict to a binary file
+    - main()                                                  : Controls the flow of the application
+=======================================================================================================================================
 
+"""
 # Import shutil module to get terminal size dynamically
 import shutil
 
@@ -36,6 +43,12 @@ from prettytable import PrettyTable
 
 # Import datetime module to get current date and time
 from datetime import datetime
+
+# Import pickle module to save and load Python objects in binary files
+import pickle
+
+# Import os module to get file size
+import os
 
 def author_info ():
     """
@@ -61,7 +74,7 @@ def author_info ():
     sep1 = '=' * column
     print(sep1)
 
-##########################################################################
+####################################################################################
 
 def display_company():
     """
@@ -82,7 +95,7 @@ def display_company():
     sep2 = '___' * 13
     print(sep2.center(column))
 
-##########################################################################
+###################################################################################
 
 def menu():
     """
@@ -109,7 +122,7 @@ def menu():
     my_option = input("Please enter your choice from the options:\t")
     return my_option.upper()
 
-#######################################################################################
+###################################################################################
 
 def read_item ():
     """
@@ -130,7 +143,7 @@ def read_item ():
     #Return item information
     return item_name, item_price, item_quantity
 
-######################################################################################
+####################################################################################
 
 def is_unique (item_serial_code, stock):
     """
@@ -155,8 +168,7 @@ def is_unique (item_serial_code, stock):
     # The serial code is valid and unique
     return True
 
-#################################################################################
-
+#####################################################################################
 def display_stock (stock):
     """
     Function06: Displays all items in stock using PrettyTable
@@ -193,7 +205,7 @@ def display_stock (stock):
     # Print the table
     print(table)
 
-###########################################################################################
+#############################################################################################
 
 def search (stock):
     """
@@ -241,16 +253,23 @@ def search (stock):
         print("Item is not available in stock")
 
 ######################################################################################################
-def sales_transactions(stock,sales_transaction):
+
+def sales_transactions(stock,sales_transaction, inventory_file, sales_transaction_file):
     """
     Function08: Processes sales transactions from the inventory.
     Checks all conditions before processing the sales.
     Updates the stock quantity after processing the sales.
     Removes item from stock if all items are sold.
     Records the transaction date and time in the sales dictionary.
+    Once a sale is processed, both the modified stock list and
+    the updated sales_transaction dictionary are stored in their binary files
+    (inventory.dat and sales.dat) through calls to save_inventory_information()
+    and save_sales_transaction().
     Parameters:
          stock (list): the nested list of all items
          sales_transaction (dict): the dictionary containing all sales transactions
+         inventory_file (str) : name of the binary file used to store the stock
+         sales_transaction_file (str) : name of the binary file used to store sales transactions
     Returns: None
     """
 
@@ -294,13 +313,21 @@ def sales_transactions(stock,sales_transaction):
                 stock.remove(each_item)
 
             print("=" * 80)
+
+            # Save updated stock and sales_transaction to their binary files
+            save_inventory_information(inventory_file, stock)
+            save_sales_transaction(sales_transaction_file, sales_transaction)
+
+            # Show the updated file sizes after saving
+            print(f"{inventory_file} size: {os.path.getsize(inventory_file)} bytes")
+            print(f"{sales_transaction_file} size: {os.path.getsize(sales_transaction_file)} bytes")
             return
 
     # Item not found in stock
     if found == False :
         print(f"The item with item_serial_code, {item_serial_code} is not in stock")
 
-#################################################################################################
+#######################################################################################################
 
 def display_sales_transactions(sales_transaction):
     """
@@ -337,33 +364,89 @@ def display_sales_transactions(sales_transaction):
     # Print the table
     print(table)
 
-###################################################################################################################
+##########################################################################################################
+
+def save_inventory_information(inventory_file, stock):
+    """
+    Function10: Saves the current stock (list of inventory items) to a binary
+    file using pickle. The file is opened in write-binary mode, so the file's
+    previous contents are overwritten with the current stock data.
+    Parameters:
+         inventory_file (str)  : name of the binary file (e.g. "inventory.dat")
+         stock          (list) : the nested list of all items in the inventory
+    Returns: None
+    """
+    # Open the file in write-binary mode ('wb') - overwrites old content
+    with open(inventory_file, 'wb') as file:
+        #write the Python list object directly as bytes
+        pickle.dump(stock, file)
+
+##############################################################################################################
+
+def save_sales_transaction(sales_transaction_file, sales_transaction):
+    """
+    Function 11: saves the current sales transaction to a binary file using pickle.
+    The file is opened in write-binary mode, so the file's previous contents are overwritten
+    with the current sales transaction.
+    Parameters:
+         sales_transaction_file (str)  : name of the binary file (e.g. "sales.dat")
+         sales_transaction     (dict) : the dictionary of all sales
+    Returns: None
+    """
+    #open the file in wb mode / overwrite old content
+    with open(sales_transaction_file, 'wb') as file:
+        #write the python dictionary object directly as bytes
+        pickle.dump(sales_transaction, file)
+
+##############################################################################################################
 
 def main():
     """
     Main function: Controls the flow of the application.
     Creates empty stock list and empty sales transactions dictionary.
-    Runs the menu loop and calls appropriate functions.
-    1. Displays menu options
-    2. Reads user choice
-    3. Calls read_item() to read item information
-    4. Calls is_unique() to validate serial code
-    5. Saves item in stock list
-    6. Calls display_stock() to display all items
-    7. Calls search() to search for an item
-    8. Calls sales_transactions() to process sales
-    9. Calls display_sales_transactions() to display sales
+    Loads saved data from binary files, then runs the menu loop and calls
+    appropriate functions.
+    1. Loads stock from inventory.dat (if it exists and has data)
+    2. Loads sales_transaction from sales.dat (if it exists and has data)
+    3. Displays menu options
+    4. Reads user choice
+    5. Calls read_item() to read item information
+    6. Calls is_unique() to validate serial code
+    7. Saves item in stock list and calls save_inventory_information() to update inventory.dat
+    8. Calls display_stock() to display all items
+    9. Calls search() to search for an item
+    10. Calls sales_transactions() to process sales and update both binary files
+    11. Calls display_sales_transactions() to display sales
+    12. Saves stock and sales_transaction one final time before ending
     Parameters: None
     Returns: None
     """
 
-    # Create empty stock list
+    # Create empty stock list and empty sales transaction dictionary
     stock = []
-
-    # Create empty sales transaction dictionary
     sales_transaction = {}
 
-    # Display author info at the start of the application
+    #Name of the binary files used to store stock
+    inventory_file = "inventory.dat"
+
+    #Name of the binary file used to store sale transactions
+    sales_transaction_file = "sales.dat"
+
+    # Load inventory data if the file exist and has data
+    if os.path.exists(inventory_file) and os.path.getsize(inventory_file) > 0:
+
+        # Use 'rb' mode to read the pickled bytes
+        with open(inventory_file, 'rb') as file:
+            stock = pickle.load(file)
+
+    # Load sales transaction data if the file exists and has data
+    if os.path.exists(sales_transaction_file) and os.path.getsize(sales_transaction_file) > 0:
+
+        # Use 'rb' mode to read the pickled bytes
+        with open(sales_transaction_file, 'rb') as file:
+            sales_transaction = pickle.load(file)
+
+    # Display author info
     author_info()
 
     # Start the menu loop
@@ -395,6 +478,10 @@ def main():
             temp_item.append(item_quantity)
             stock.append(temp_item)
 
+            # Save updated stock to inventory.dat after adding the new item
+            save_inventory_information(inventory_file, stock)
+            print(f"{inventory_file} size: {os.path.getsize(inventory_file)} bytes")
+
         # Display all items in stock
         elif choice.upper() == "DISPLAY":
             display_stock(stock)
@@ -405,7 +492,7 @@ def main():
 
         # Process sales transaction
         elif choice.upper() == "SALES":
-            sales_transactions(stock, sales_transaction)
+            sales_transactions(stock, sales_transaction, inventory_file, sales_transaction_file)
 
         # Display all sales transactions
         elif choice.upper() == "DISPLAY_SALES":
@@ -413,6 +500,11 @@ def main():
 
         # End the application
         elif choice.upper() == "END":
+
+            # Save current state one final time before ending
+            save_inventory_information(inventory_file, stock)
+            save_sales_transaction(sales_transaction_file, sales_transaction)
+
             print("Thank you - Ending application now .. .. ..")
             break
 
@@ -420,6 +512,5 @@ def main():
         else:
             print("Enter valid choice .. ... from the options '[add, display, search, sales, display_sales]'")
             continue
-
 
 main()
