@@ -1,68 +1,40 @@
-# Inventory System Application — Phase 1
+# Inventory System — Phase 1
 
-**Course:** Application Programming CCGC 5003 — Humber College  
-**Developed by:** IATIDEL AKIK  
-**Date:** May 2026
-
----
-
-## Description
-
-A command-line inventory management application built in Python.  
-This is Phase 1 of a multi-phase project that stores and displays item information in a structured, tabular format.
-
----
+Console-based Python application that captures a single inventory item's details and displays them in a formatted table. Built as part of the Application Programming course (CCGC 5003) at Humber College.
 
 ## Features
 
-- Displays developer information aligned in a professional format
-- Accepts user input for inventory items
-- Stores each value in the correct data type (str, float, int)
-- Displays item information in a clean, formatted table
-- Business header centered on screen
+- Prompts the user for item name, serial code, price, and quantity
+- Validates and stores each value in its correct data type (`str`, `float`, `int`)
+- Displays the item in a clean, right-aligned tabular format under a business header ("Quality Items & Services")
+- Modular design — separate functions for input, display, and developer info
 
----
+## How to run
 
-## Technologies Used
+```bash
+python inventory_phase1.py
+```
 
-- Python 3
+You'll be prompted to enter:
+1. Item name
+2. Item serial code
+3. Price per item
+4. Item quantity
 
----
+The program then prints the item back in a formatted table.
 
-## How to Run
+## Project structure
+phase-1/
+├── inventory_phase1.py # Main application
+├── .gitignore
+└── README.md
 
-1. Clone the repository
-2. Run the program:
-   python inventory_phase1.py
-3. Follow the prompts to enter item information
-
----
-
-## Sample Output
-
-      Name:    IATIDEL AKIK
-      Student ID:    Humber College
-
-****************************************************************
-             Quality Items & Services
-****************************
-
-Item Name                     Item Serial Code              Item Price                    Item Quantity
-
-Laptop                        SN-20456                      $999.99                       50
-
----
-
-## Project Structure
-
-This project is part of a multi-phase inventory system:
-- Phase 1 (current): Input and display a single item
-- Phase 2 (upcoming): Multiple items, search, and update functionality
-
----
 
 ## Author
 
-IATIDEL AKIK  
-Cloud Computing Student — Humber College, Toronto  
-GitHub: https://github.com/iatidel
+**Iatidel Akik**
+[GitHub](https://github.com/iatidel) · [LinkedIn](https://www.linkedin.com/in/iatidelakik-cloud/)
+
+---
+*Part of the multi-phase [Inventory System](../../tree/main) project.*
+
