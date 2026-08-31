@@ -12,7 +12,7 @@ Each phase builds on the previous one and lives on its own branch.
 | [phase-2](../../tree/phase-2) | Menu-driven CRUD with search and PrettyTable display | Complete |
 | [phase-3](../../tree/phase-3) | Sales transactions with stock updates and timestamped history | Complete |
 | [phase-4](../../tree/phase-4) | Persistent binary storage for inventory and sales using pickle | Complete |
-| phase-5 | Planned | Not started |
+| [phase-5](../../tree/phase-5) | Encrypted binary storage for inventory and sales using Fernet | Complete |
 
 ## How to view a phase
 
